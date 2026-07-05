@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>ONZE — Discover</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+              :root{
+                --bg:#040303;
+                --bg-2:#141416;
+                --fg:#F9F9F9;
+                --muted:#8a8a8e;
+                --line:rgba(249,249,249,0.12);
+                --pink:#FFA5EF;
+                --card-bg:#1c1c1f;
+              }
+              *{box-sizing:border-box; margin:0; padding:0;}
+              html{scroll-behavior:smooth;}
+              body{
+                background:var(--bg);
+                color:var(--fg);
+                font-family:"Inter", -apple-system, Arial, sans-serif;
+                overflow-x:hidden;
+              }
+              a{color:inherit; text-decoration:none;}
+              img{display:block; width:100%; height:100%; object-fit:cover;}
+
+              /* ============ TOP NAV ============ */
+              .topnav-wrap{
+                display:flex; justify-content:center;
+                padding:24px 24px 0;
+              }
+              .topnav{
+                width:100%; max-width:1300px;
+                display:flex; align-items:center; justify-content:space-between;
+                padding:14px 34px;
+                border-radius:60px;
+                background:linear-gradient(160deg, rgba(12,22,56,0.75) 0%, rgba(23,39,94,0.75) 35%, rgba(52,84,180,0.7) 75%, rgba(77,111,214,0.65) 100%);
+                backdrop-filter:blur(18px) saturate(160%);
+                -webkit-backdrop-filter:blur(18px) saturate(160%);
+                border:1px solid rgba(255,255,255,0.18);
+                box-shadow:0 1px 0 rgba(249,249,249,0.35) inset, 0 -12px 24px rgba(0,0,0,0.35) inset, 0 12px 30px rgba(0,0,0,0.5);
+                position:relative;
+              }
+              .topnav .logo{
+                font-family:"Seroze", "Times New Roman", "Georgia", serif;
+                font-weight:400; font-size:26px; letter-spacing:0.04em;
+                color:#fff;
+              }
+              .topnav ul{
+                display:flex; align-items:center; gap:34px; list-style:none;
+                font-size:16px; font-weight:400; color:#fff;
+              }
+              .topnav ul a{ opacity:0.95; transition:.2s; }
+              .topnav ul a.active{ font-style:italic; font-weight:700; text-decoration:underline; }
+              .topnav ul a:hover{ opacity:1; }
+              .topnav .signup{
+                background:linear-gradient(160deg, #e8e8e8, #9a9a9a);
+                color:#1a1a1a; font-size:15px; font-weight:500;
+                padding:10px 26px; border-radius:40px;
+                box-shadow:0 1px 0 rgba(255,255,255,0.6) inset;
+              }
+              .nav-rule{
+                width:640px; max-width:80%; height:1px; background:var(--fg);
+                margin:34px auto 0;
+              }
+
+              .page-title{
+                text-align:center; margin:10px 0 30px;
+              }
+              .page-title .eyebrow{font-size:11px; letter-spacing:0.1em; color:var(--muted); text-transform:lowercase;}
+              .page-title h1{font-size:20px; letter-spacing:0.08em; margin-top:4px;}
+              .page-title .rule{width:60px; height:1px; background:var(--line); margin:14px auto 0;}
+
+              /* ============ DISCOVER INTRO STRIP ============ */
+              .discover-strip{
+                padding:20px 40px 40px;
+              }
+              .discover-strip .label{font-size:13px; margin-bottom:4px;}
+              .discover-strip .sub{font-size:11px; color:var(--muted); margin-bottom:16px;}
+              .strip-row{
+                display:flex; gap:14px; overflow-x:auto;
+              }
+              .strip-row .thumb{
+                flex:0 0 auto; width:150px; height:210px; border-radius:6px; overflow:hidden;
+                background:var(--card-bg);
+                filter:grayscale(0.5) brightness(0.85);
+              }
+              .strip-row .thumb.accent{ filter:none; }
+
+              /* ============ SPHERE SECTION ============ */
+              #sphere-section{
+                position:relative;
+                height:100vh;
+                min-height:640px;
+                display:flex; flex-direction:column; align-items:center; justify-content:center;
+                overflow:hidden;
+              }
+              .sphere-caption{
+                position:absolute; top:24px; left:0; right:0;
+                text-align:center; font-size:11px; letter-spacing:0.05em; color:var(--muted);
+              }
+              .sphere-caption b{display:block; color:var(--muted); font-weight:400; margin-bottom:2px; text-transform:uppercase; font-size:10px; letter-spacing:0.1em;}
+              #stage{ position:relative; width:100%; height:100%; perspective:1400px; cursor:grab; }
+              #stage.dragging{cursor:grabbing;}
+              #world{ position:absolute; top:50%; left:50%; width:0; height:0; transform-style:preserve-3d; }
+              .card{
+                position:absolute; width:120px; height:168px; margin:-84px 0 0 -60px;
+                border-radius:8px; overflow:hidden; background-size:cover; background-position:center;
+                border:1px solid var(--line);
+                filter:grayscale(1) brightness(0.55);
+                transition:filter .4s ease;
+              }
+              .card.front{
+                filter:none; width:210px; height:295px; margin:-147px 0 0 -105px; z-index:50;
+              }
+              .tag{
+                position:absolute; padding:6px 12px; background:rgba(10,10,11,0.8);
+                border:1px solid var(--line); border-radius:20px; color:var(--fg);
+                font-size:11px; letter-spacing:0.02em; white-space:nowrap; pointer-events:none;
+                opacity:0; transition:opacity .5s ease;
+              }
+              .card.front ~ .tag.show{opacity:1;}
+
+              .sphere-cta{
+                position:absolute; bottom:64px; left:0; right:0;
+                display:flex; justify-content:center; gap:14px;
+              }
+              .sphere-cta button{
+                background:transparent; border:1px solid var(--line); color:var(--fg);
+                padding:10px 22px; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+                border-radius:30px; cursor:pointer; transition:.2s;
+              }
+              .sphere-cta button:hover{ background:var(--fg); color:#000; }
+
+              .exist-strip{
+                text-align:center; padding:30px 20px 60px; font-size:11px; letter-spacing:0.08em; color:var(--muted);
+              }
+              .exist-strip b{display:block; color:var(--fg); font-size:12px; margin-bottom:6px;}
+
+              /* ============ STICKY NAV ============ */
+              .sticky-bar-wrap{
+                position:sticky; top:16px; z-index:200;
+                display:flex; justify-content:center;
+                padding:0 20px;
+                pointer-events:none;
+              }
+              .sticky-bar{
+                pointer-events:all;
+                background:linear-gradient(90deg, rgba(107,107,109,0.55) 0%, rgba(185,185,186,0.6) 55%, rgba(233,233,233,0.65) 100%);
+                backdrop-filter:blur(16px) saturate(160%);
+                -webkit-backdrop-filter:blur(16px) saturate(160%);
+                border:1px solid rgba(255,255,255,0.4);
+                border-radius:40px;
+                box-shadow:0 1px 0 rgba(255,255,255,0.5) inset, 0 10px 24px rgba(0,0,0,0.4);
+                display:inline-flex; align-items:center; gap:4px;
+                padding:6px;
+                font-size:16px;
+                color:#141414;
+              }
+              .sticky-bar a{
+                opacity:0.85; transition:.2s;
+                padding:10px 26px;
+                border-radius:30px;
+                white-space:nowrap;
+                display:flex; align-items:center; gap:8px;
+                color:#141414;
+              }
+              .sticky-bar a.active{
+                opacity:1; font-style:italic; font-weight:700;
+              }
+              .sticky-bar a:hover{ opacity:1; }
+              .sticky-bar a .chev{ font-size:14px; }
+
+              /* ============ LOADING SCREEN ============ */
+              #loading-screen{
+                position:fixed; inset:0; z-index:999;
+                background:#050506;
+                display:flex; align-items:center; justify-content:center;
+                transition:opacity .6s ease, visibility .6s ease;
+              }
+              #loading-screen.hidden{ opacity:0; visibility:hidden; pointer-events:none; }
+              #loading-screen video, #loading-screen img.bg-gif{
+                position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.45;
+              }
+              .corner-marks{
+                position:absolute; inset:0; z-index:1;
+                background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90"><path d="M8 30 A22 22 0 0 1 30 8 M60 8 A22 22 0 0 1 82 30 M82 60 A22 22 0 0 1 60 82 M30 82 A22 22 0 0 1 8 60" stroke="%233a3a3d" stroke-width="2.5" fill="none"/></svg>');
+                background-repeat:repeat;
+                background-size:180px 180px;
+                opacity:0.9;
+              }
+              .loading-text{
+                position:relative; z-index:2; font-style:italic; font-size:42px; letter-spacing:0.02em; color:var(--fg);
+              }
+
+              /* ============ MODELS SECTION ============ */
+              #models{
+                padding:80px 40px;
+                display:grid; grid-template-columns:200px 1fr; gap:20px;
+              }
+              .models-label{
+                writing-mode:vertical-rl; transform:rotate(180deg);
+                border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+                font-size:38px; font-weight:700; letter-spacing:0.2em; padding:20px 10px;
+              }
+              .models-grid{
+                display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:260px; gap:12px;
+                position:relative;
+              }
+              .models-grid .m-card{ border-radius:4px; overflow:hidden; background:var(--card-bg); }
+              .models-grid .m-card.tall{ grid-row:span 2; }
+              .meet-them{
+                position:absolute; left:-90px; bottom:20px;
+                background:linear-gradient(160deg, #0c1638 0%, #17275e 35%, #3454b4 75%, #4d6fd6 100%);
+                color:#fff; border:none; border-radius:30px;
+                padding:12px 22px; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer;
+                transition:.2s;
+              }
+              .meet-them:hover{ background:#fff; color:#000; }
+              .go-to-shop{
+                background:linear-gradient(160deg, #0c1638 0%, #17275e 35%, #3454b4 75%, #4d6fd6 100%);
+                color:#fff; border:none; border-radius:30px;
+                padding:12px 22px; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer;
+                transition:.2s; margin-top:20px; display:inline-block;
+              }
+              .go-to-shop:hover{ background:#fff; color:#000; }
+
+              /* ============ GALLERY + VIDEO ============ */
+              .gallery{
+                padding:40px;
+                display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:180px; gap:10px;
+              }
+              .gallery .g-item{ background:var(--card-bg); border-radius:4px; overflow:hidden; position:relative; }
+              .gallery .g-item.video-item{ grid-row:span 2; border:2px solid var(--pink); }
+              .gallery .g-item.video-item video{ width:100%; height:100%; object-fit:cover; filter:grayscale(1); }
+              .play-badge{
+                position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+                width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,0.5);
+                display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px;
+                pointer-events:none;
+              }
+
+              /* ============ FOOTER VIDEO BANNER ============ */
+              #footer-banner{
+                position:relative; height:80vh; min-height:500px;
+                background:#0a0a3d;
+                display:flex; align-items:flex-end; justify-content:center;
+                overflow:hidden;
+              }
+              #footer-banner video, #footer-banner img{
+                position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+              }
+              #footer-banner h2{
+                position:relative; z-index:2; font-style:italic; font-size:42px; text-align:center;
+                color:#fff; padding-bottom:60px; line-height:1.2;
+              }
+
+              /* ============ SECOND GALLERY ============ */
+              .info-strip{ text-align:center; padding:30px 20px 10px; font-size:11px; letter-spacing:0.08em; color:var(--muted); }
+              .gallery-2{
+                padding:20px 40px 60px;
+                display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:180px; gap:10px;
+              }
+              .gallery-2 .g-item{ background:var(--card-bg); border-radius:4px; overflow:hidden; }
+
+              /* ============ WHO WE ARE ============ */
+              .blog-btn-wrap{
+                display:flex; justify-content:center; padding:20px 0 10px;
+              }
+              .blog-btn{
+                background:transparent; border:1px solid var(--line); color:var(--fg);
+                padding:10px 22px; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+                border-radius:30px; cursor:pointer; transition:.2s;
+                display:flex; align-items:center; gap:8px;
+                font-family:inherit;
+              }
+              .blog-btn span{
+                background:rgba(249,249,249,0.12); border-radius:50%;
+                width:18px; height:18px; display:flex; align-items:center; justify-content:center;
+                font-size:10px;
+              }
+              .blog-btn:hover{ background:var(--fg); color:#000; }
+              .blog-btn:hover span{ background:rgba(0,0,0,0.15); }
+
+              #who-we-are{
+                text-align:center; padding:60px 20px 20px;
+              }
+              #who-we-are h2{
+                font-size:64px; font-weight:800; letter-spacing:0.02em;
+              }
+              #who-we-are .statement{
+                max-width:480px; margin:20px auto 0; font-size:12px; letter-spacing:0.05em; color:var(--muted); line-height:1.8;
+              }
+              #who-we-are .statement b{ color:var(--fg); display:block; margin-bottom:8px; }
+              .about-copy{
+                max-width:420px; margin:30px auto 60px; font-size:11px; color:var(--muted); line-height:1.7; text-align:center;
+              }
+              footer.site-footer{
+                border-top:1px solid var(--line);
+                padding:30px 40px; display:flex; justify-content:space-between;
+                font-size:10px; color:var(--muted); letter-spacing:0.05em;
+              }
+
+              @media (max-width:780px){
+                #models{ grid-template-columns:1fr; }
+                .models-label{ writing-mode:horizontal-tb; transform:none; }
+                .meet-them{ position:static; margin-top:14px; }
+                .gallery, .gallery-2{ grid-template-columns:repeat(2,1fr); }
+                #who-we-are h2{ font-size:38px; }
+              }
+        </style>
+    </head>
+    <body>
+        <!-- ================= LOADING SCREEN ================= -->
+        <div id="loading-screen">
+            <video
+                class="bg-gif"
+                src="../assets/videos/loading-cosmos.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+            ></video>
+            <div class="corner-marks"></div>
+            <div class="loading-text">LOADING..</div>
+        </div>
+
+        <!-- ================= TOP NAV ================= -->
+        <div class="topnav-wrap">
+            <nav class="topnav">
+                <div class="logo">ONZE</div>
+                <ul>
+                    <li><a href="#discover" class="active">Discover</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#marque">La marque</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#login">Log in</a></li>
+                </ul>
+                <a href="#signup" class="signup">Sign up</a>
+            </nav>
+        </div>
+        <div class="nav-rule"></div>
+
+        <div class="page-title">
+            <div class="eyebrow">recent</div>
+            <h1>INSPIRATIONS</h1>
+        </div>
+
+        <!-- ================= DISCOVER INTRO STRIP ================= -->
+        <section class="discover-strip" id="discover">
+            <div class="label">Discover</div>
+            <div class="sub">Inspiration · Looks</div>
+            <div class="strip-row">
+                <div class="thumb">
+                    <img src="../assets/images/SINGLUIMODIF.webp" alt="" />
+                </div>
+                <div class="thumb">
+                    <img src="../assets/images/VISU2_19.webp" alt="" />
+                </div>
+                <div class="thumb accent">
+                    <img src="../assets/images/REFVISU2_1.webp" alt="" />
+                </div>
+                <div class="thumb">
+                    <img src="../assets/images/VISU2_3.webp" alt="" />
+                </div>
+                <div class="thumb">
+                    <img src="../assets/images/___5_.webp" alt="" />
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SPHERE SECTION ================= -->
+        <section id="sphere-section">
+            <div class="sphere-caption">
+                <b>Cartes secondaires</b>proposés · cyclé selon date · lifestyle
+            </div>
+            <div id="stage">
+                <div id="world"></div>
+            </div>
+            <div class="sphere-cta">
+                <button onclick="location.hash = '#discover'">Discover</button>
+                <button onclick="location.hash = '#inspirations'">
+                    Our inspirations
+                </button>
+            </div>
+        </section>
+
+        <div class="exist-strip">
+            <b>WE EXIST</b>
+            IN THE ANGLE BETWEEN ERROR AND FORM<br />
+            A STRUCTURE THAT CHOOSE TO BREAK RATHER THAN FOLLOW
+        </div>
+
+        <!-- ================= STICKY NAV BAR ================= -->
+        <div class="sticky-bar-wrap">
+            <div class="sticky-bar" id="sticky-nav">
+                <a href="#shop" data-target="shop">Shop</a>
+                <a href="#discover" class="active" data-target="discover"
+                    >Discover</a
+                >
+                <a href="#inspirations" data-target="inspirations"
+                    >Our inspirations <span class="chev">⌄</span></a
+                >
+            </div>
+        </div>
+
+        <!-- ================= MODELS SECTION ================= -->
+        <section id="models">
+            <div class="models-label" style="position: relative">
+                MODELS
+                <button class="meet-them">Meet them <span>↗</span></button>
+            </div>
+            <div class="models-grid">
+                <div class="m-card tall">
+                    <img src="../assets/images/Frame_1.webp" alt="" />
+                </div>
+                <div class="m-card">
+                    <img src="../assets/images/VISU2_24.webp" alt="" />
+                </div>
+                <div class="m-card">
+                    <img src="../assets/images/yoon_modif.webp" alt="" />
+                </div>
+            </div>
+        </section>
+        <div style="text-align: right; padding: 0 40px 60px">
+            <button class="go-to-shop">Go to shop <span>↗</span></button>
+        </div>
+
+        <!-- ================= GALLERY WITH VIDEO ================= -->
+        <section class="gallery" id="inspirations">
+            <div class="g-item">
+                <img src="../assets/images/cosmos_493096107.jpeg" alt="" />
+            </div>
+            <div class="g-item">
+                <img src="../assets/images/___34_.jpeg" alt="" />
+            </div>
+            <div class="g-item">
+                <img src="../assets/images/___2_.webp" alt="" />
+            </div>
+            <div class="g-item video-item">
+                <video
+                    id="gallery-video"
+                    src="../assets/images/gallery-video.mp4"
+                    muted
+                    playsinline
+                ></video>
+                <div class="play-badge">▶</div>
+            </div>
+            <div class="g-item">
+                <img src="../assets/images/cosmos_59373582.jpeg" alt="" />
+            </div>
+            <div class="g-item">
+                <img src="../assets/images/ESSAI1.jpg" alt="" />
+            </div>
+            <div class="g-item">
+                <img src="../assets/images/REFVISU2_1-1.jpg" alt="" />
+            </div>
+            <div class="g-item">
+                <img src="../assets/images/visu_collection_test.png" alt="" />
+            </div>
+        </section>
+
+        <!-- ================= FOOTER VIDEO BANNER ================= -->
+        <section id="footer-banner">
+            <video
+                src="../assets/videos/de_filement.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+            ></video>
+            <h2>Discover<br />is no over yet!</h2>
+        </section>
+
+        <div class="info-strip">FOR MORE INFORMATIONS<br />GO TO</div>
+
+        <!-- ================= SECOND GALLERY ================= -->
+        <section class="gallery-2">
+            <div class="g-item">
+                <img src="../assets/images/cosmos_63819002.jpeg" alt="" />
+            </div>
+            <div class="g-item">
+                <img src="../assets/images/VISU2_1.jpg" alt="" />
+            </div>
+            <div class="g-item">
+                <img src="../assets/images/VISU2_22.jpg" alt="" />
+            </div>
+            <div class="g-item">
+                <img src="../assets/images/cosmos_264193563.jpeg" alt="" />
+            </div>
+            <div class="g-item">
+                <img src="../assets/images/cosmos_763202815.jpeg" alt="" />
+            </div>
+            <div class="g-item">
+                <img src="../assets/images/cosmos_1612485031.jpeg" alt="" />
+            </div>
+            <div class="g-item">
+                <img src="../assets/images/cosmos_2061729136.jpeg" alt="" />
+            </div>
+            <div class="g-item">
+                <img src="../assets/images/ShaoYeYan_Showa_Doll_French_Style_Blazer__New_products_added_daily__Shop_link_in_bio___International_shipping___4-week_delivery___Subscribe_to_our_email_list_for_10__off_.jpeg" alt="" />
+            </div>
+        </section>
+
+        <div class="blog-btn-wrap">
+            <button class="blog-btn">Blog <span>2</span></button>
+        </div>
+
+        <!-- ================= WHO WE ARE / FOOTER ================= -->
+        <section id="who-we-are">
+            <h2>WHO WE ARE</h2>
+            <div class="statement">
+                <b>WE EXIST</b>
+                IN THE ANGLE BETWEEN ERROR AND FORM<br />
+                A STRUCTURE THAT CHOOSE TO BREAK RATHER THAN FOLLOW
+            </div>
+            <p class="about-copy">
+                ONZE is an independent online clothing and objects store. We
+                were founded in 2017 in Berlin by Mark Schwartz, a designer and
+                art director. Small print runs, direct production, no seasonal
+                collections. The focus is on form, material, and idea, not
+                fleeting trends.
+            </p>
+        </section>
+
+        <footer class="site-footer">
+            <div>ONZE<br />© all rights<br />reserved</div>
+            <div>Info<br />Terms<br />Privacy</div>
+            <div>Instagram<br />Newsletter<br />Contact</div>
+        </footer>
+
+        <script>
+            /* ============ SPHERE (Discover intro) ============ */
+            const LOOKS = [
+                {
+                    img: "../assets/images/Frame_1.webp",
+                    tags: ["Bold Fashion"],
+                },
+                {
+                    img: "../assets/images/VISU2_20.webp",
+                    tags: ["Luxury Life"],
+                },
+                {
+                    img: "../assets/images/VISU2_24.webp",
+                    tags: ["Confident Vibes"],
+                },
+                { img: "../assets/images/yoon_modif.webp", tags: [] },
+                { img: "../assets/images/1WxYbR1Wbu86jM-ldntA.webp", tags: [] },
+                { img: "../assets/images/___2_.webp", tags: [] },
+                { img: "../assets/images/___34_.jpeg", tags: [] },
+                { img: "../assets/images/cosmos_493096107.jpeg", tags: [] },
+                { img: "../assets/images/___4_.webp", tags: [] },
+                { img: "../assets/images/___21_.jpeg", tags: [] },
+                { img: "../assets/images/___29_.jpeg", tags: [] },
+                { img: "../assets/images/_____Instagram.jpeg", tags: [] },
+            ];
+
+            const world = document.getElementById("world");
+            const stage = document.getElementById("stage");
+            const RADIUS = 300;
+            const N = LOOKS.length;
+            const cards = [];
+
+            function fibonacciSphere(i, n) {
+                const offset = 2 / n;
+                const increment = Math.PI * (3 - Math.sqrt(5));
+                const y = i * offset - 1 + offset / 2;
+                const r = Math.sqrt(1 - y * y);
+                const phi = i * increment;
+                const x = Math.cos(phi) * r;
+                const z = Math.sin(phi) * r;
+                return { x: x * RADIUS, y: y * RADIUS, z: z * RADIUS };
+            }
+
+            LOOKS.forEach((look, i) => {
+                const pos = fibonacciSphere(i, N);
+                const card = document.createElement("div");
+                card.className = "card";
+                card.style.backgroundImage = `url(${look.img})`;
+                card.dataset.x = pos.x;
+                card.dataset.y = pos.y;
+                card.dataset.z = pos.z;
+                card.addEventListener("click", () => focusCard(i));
+                world.appendChild(card);
+                cards.push(card);
+
+                look.tags.forEach((t, ti) => {
+                    const tag = document.createElement("div");
+                    tag.className = "tag";
+                    tag.textContent = t;
+                    tag.style.left = `${50 + (ti % 2 === 0 ? -1 : 1) * 24}%`;
+                    tag.style.top = `${28 + ti * 24}%`;
+                    card.appendChild(tag);
+                });
+            });
+
+            let rotX = -8,
+                rotY = 0;
+            let targetRotX = rotX,
+                targetRotY = rotY;
+            let autoRotate = true;
+            let focused = null;
+            let dragging = false,
+                lastX = 0,
+                lastY = 0;
+
+            function render() {
+                const rx = (rotX * Math.PI) / 180;
+                const ry = (rotY * Math.PI) / 180;
+                const cosX = Math.cos(rx),
+                    sinX = Math.sin(rx);
+                const cosY = Math.cos(ry),
+                    sinY = Math.sin(ry);
+                let frontIndex = -1,
+                    frontZ = -Infinity;
+
+                cards.forEach((card, i) => {
+                    let x = parseFloat(card.dataset.x);
+                    let y = parseFloat(card.dataset.y);
+                    let z = parseFloat(card.dataset.z);
+                    let x1 = x * cosY - z * sinY;
+                    let z1 = x * sinY + z * cosY;
+                    let y2 = y * cosX - z1 * sinX;
+                    let z2 = y * sinX + z1 * cosX;
+                    const scale = 0.65 + 0.35 * ((z2 + RADIUS) / (2 * RADIUS));
+                    card.style.transform = `translate3d(${x1}px, ${y2}px, ${z2}px) scale(${scale})`;
+                    card.style.zIndex = Math.round(z2 + RADIUS);
+                    card.style.opacity =
+                        0.35 + 0.65 * ((z2 + RADIUS) / (2 * RADIUS));
+                    if (focused === null && z2 > frontZ) {
+                        frontZ = z2;
+                        frontIndex = i;
+                    }
+                });
+
+                cards.forEach((c, i) => {
+                    const isFront =
+                        i === (focused !== null ? focused : frontIndex);
+                    c.classList.toggle("front", isFront);
+                    c.querySelectorAll(".tag").forEach((t) =>
+                        t.classList.toggle("show", isFront),
+                    );
+                });
+            }
+
+            function focusCard(i) {
+                focused = i;
+                const x = parseFloat(cards[i].dataset.x);
+                const z = parseFloat(cards[i].dataset.z);
+                targetRotY = (-Math.atan2(x, z) * 180) / Math.PI;
+                targetRotX = 0;
+                autoRotate = false;
+                setTimeout(() => {
+                    focused = null;
+                }, 3500);
+            }
+
+            stage.addEventListener("mousedown", (e) => {
+                dragging = true;
+                autoRotate = false;
+                stage.classList.add("dragging");
+                lastX = e.clientX;
+                lastY = e.clientY;
+            });
+            window.addEventListener("mouseup", () => {
+                dragging = false;
+                stage.classList.remove("dragging");
+            });
+            window.addEventListener("mousemove", (e) => {
+                if (!dragging) return;
+                const dx = e.clientX - lastX,
+                    dy = e.clientY - lastY;
+                targetRotY += dx * 0.3;
+                targetRotX -= dy * 0.3;
+                targetRotX = Math.max(-60, Math.min(60, targetRotX));
+                lastX = e.clientX;
+                lastY = e.clientY;
+            });
+            stage.addEventListener(
+                "touchstart",
+                (e) => {
+                    dragging = true;
+                    autoRotate = false;
+                    lastX = e.touches[0].clientX;
+                    lastY = e.touches[0].clientY;
+                },
+                { passive: true },
+            );
+            stage.addEventListener(
+                "touchmove",
+                (e) => {
+                    if (!dragging) return;
+                    const dx = e.touches[0].clientX - lastX,
+                        dy = e.touches[0].clientY - lastY;
+                    targetRotY += dx * 0.3;
+                    targetRotX -= dy * 0.3;
+                    targetRotX = Math.max(-60, Math.min(60, targetRotX));
+                    lastX = e.touches[0].clientX;
+                    lastY = e.touches[0].clientY;
+                },
+                { passive: true },
+            );
+            stage.addEventListener("touchend", () => {
+                dragging = false;
+            });
+
+            function animate() {
+                if (autoRotate && !dragging) targetRotY += 0.06;
+                rotX += (targetRotX - rotX) * 0.08;
+                rotY += (targetRotY - rotY) * 0.08;
+                render();
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            /* ============ LOADING SCREEN ============ */
+            window.addEventListener("load", () => {
+                setTimeout(() => {
+                    document
+                        .getElementById("loading-screen")
+                        .classList.add("hidden");
+                }, 2100);
+            });
+
+            /* ============ STICKY NAV ACTIVE STATE ============ */
+            const stickyLinks = document.querySelectorAll("#sticky-nav a");
+            stickyLinks.forEach((link) => {
+                link.addEventListener("click", () => {
+                    stickyLinks.forEach((l) => l.classList.remove("active"));
+                    link.classList.add("active");
+                });
+            });
+
+            /* ============ GALLERY VIDEO -> FOOTER ON END ============ */
+            const galleryVideo = document.getElementById("gallery-video");
+            const videoItem = galleryVideo.closest(".video-item");
+            videoItem.addEventListener("click", () => {
+                if (galleryVideo.paused) {
+                    galleryVideo.play();
+                } else {
+                    galleryVideo.pause();
+                }
+            });
+            galleryVideo.addEventListener("ended", () => {
+                document
+                    .getElementById("footer-banner")
+                    .scrollIntoView({ behavior: "smooth" });
+            });
+        </script>
+    </body>
+</html>
